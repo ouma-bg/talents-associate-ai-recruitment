@@ -1,0 +1,16 @@
+Marie Dubois
+marie.dubois@example.com
++33 6 12 34 56 78
+linkedin.com/in/marie-dubois-dev
+
+Experience
+Senior Software Engineer at TechCorp (2022 - Present)
+Casablanca, Morocco
+
+Junior Developer at StartupXYZ (2020 - 2022)
+
+Education
+MSc Computer Science - ENSIAS (2020)
+
+Skills
+Python, FastAPI, PostgreSQL, Docker
