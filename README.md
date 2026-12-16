@@ -1,67 +1,40 @@
-# Talents Associate AI Recruitment Platform
+# Talents Associate — AI Recruitment Platform
 
-AI-powered recruitment platform for CV parsing, candidate centralization, semantic matching, interview management, and candidate CRM.
+CV extraction, candidate management, matching, interviews and candidate-portal workflows are implemented across a FastAPI API and React frontend. LLM and embedding integrations require local configuration; they are not guaranteed to work without the configured providers.
 
-## Main Modules
+## Structure
 
-1. CV upload and AI parsing
-2. Candidate database
-3. LinkedIn CSV import
-4. AI matching and shortlist
-5. Candidate portal
-6. Interview management and evaluation
-7. Candidate CRM history
+`backend/app/`: routes, schemas and services. `backend/alembic/`: migrations. `frontend/src/`: React views and API clients. `database/`: database materials. `docs/`: integration notes.
 
-## Recommended Stack
+## Setup and run
 
-- Backend: FastAPI
-- Frontend: React + Vite
-- Database: PostgreSQL
-- AI: LLM API + embeddings
-- Versioning: Git/GitHub
-
-## Backend Setup
-
-```bash
+```text
 cd backend
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-uvicorn app.main:app --reload
-```
-
-Health check: `GET http://localhost:8000/api/health`
-
-Run database migrations from `backend/` after configuring PostgreSQL:
-
-```bash
+python -m venv .venv
+# Activate .venv and copy .env.example to .env
+python -m pip install -r requirements.txt
 alembic upgrade head
-```
-
-## Frontend Setup
-
-```bash
+python -m uvicorn app.main:app --reload
+# In another terminal, from the repository root:
 cd frontend
-npm install
-copy .env.example .env
+npm ci
 npm run dev
 ```
 
-The React app runs at `http://localhost:5173` and expects the API base URL in `VITE_API_BASE_URL`.
-Use `VITE_API_BASE_URL=http://localhost:8001` when local port `8000` is occupied.
+## Verification
 
-Public candidate portal:
+API health: http://localhost:8000/api/health. Frontend: http://localhost:5173. Run `python -m pytest` from backend with PostgreSQL and environment configured, and `npm run build` from frontend.
 
-- Job list: `http://localhost:5173/portal`
-- Job details and CV application form: `http://localhost:5173/portal/jobs/{jobId}`
+## Current limitations
 
-Build the frontend with:
+Set private JWT and PostgreSQL credentials and LLM configuration in backend/.env. Default development secrets are unsuitable for deployment. CVs contain personal data: use synthetic examples, restrict access and never commit candidate uploads.
 
-```bash
-npm run build
+```mermaid
+flowchart LR
+ Browser[React UI] --> API[FastAPI]
+ API --> DB[(PostgreSQL)]
+ API --> LLM[Configured LLM provider]
+ API --> Embeddings[Local embedding model]
 ```
 
-## Notes
-
-- Outlook CV attachments can be handled first with a VBA macro that saves attachments locally, then those CV files can be imported into the platform. Microsoft Graph integration can remain optional for a later version. See [docs/outlook-cv-extraction.md](docs/outlook-cv-extraction.md).
+Detailed guides: [backend](backend/README.md), [frontend](frontend/README.md), [Outlook extraction notes](docs/outlook-cv-extraction.md).
